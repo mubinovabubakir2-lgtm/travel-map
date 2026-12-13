@@ -1,0 +1,16 @@
+{
+  "name": "travel-map",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TRAVEL MAP - full-stack travel super app",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "seed": "node server/seed.js && node server/fetch-images.js",
+    "images": "node server/fetch-images.js"
+  },
+  "engines": { "node": ">=22.5" },
+  "dependencies": { "express": "^4.21.2" }
+}

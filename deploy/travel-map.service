@@ -1,0 +1,19 @@
+[Unit]
+Description=TRAVEL MAP - smart travel app
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/travel-map
+ExecStart=/usr/bin/node server/index.js
+Restart=on-failure
+RestartSec=3
+User=travel
+Group=travel
+Environment=NODE_ENV=production
+Environment=PORT=4173
+# .env dagi GEMINI_API_KEY va boshqa sozlamalar
+EnvironmentFile=-/opt/travel-map/.env
+
+[Install]
+WantedBy=multi-user.target
