@@ -52,33 +52,39 @@ const OVERRIDES = {
   'Goa Beaches': 'Palolem Beach'
 };
 
-const fixMode = process.argv.includes('--fix');
-const places = fixMode
-  ? db.prepare(`SELECT id, name, name_en, city FROM places WHERE name_en IN (${Object.keys(OVERRIDES).map(() => '?').join(',')})`).all(...Object.keys(OVERRIDES))
-  : db.prepare('SELECT id, name, name_en, city FROM places WHERE image_url IS NULL OR image_url = \'\'').all();
+export async function enrichImages({ fix = false, log = console.log } = {}) {
+  const places = fix
+    ? db.prepare(`SELECT id, name, name_en, city FROM places WHERE name_en IN (${Object.keys(OVERRIDES).map(() => '?').join(',')})`).all(...Object.keys(OVERRIDES))
+    : db.prepare('SELECT id, name, name_en, city FROM places WHERE image_url IS NULL OR image_url = \'\'').all();
 
-let found = 0;
-let missing = 0;
+  let found = 0;
+  let missing = 0;
 
-for (const place of places) {
-  const title = OVERRIDES[place.name_en] || place.name_en || place.name;
-  let image = null;
-  try {
-    image = await wikiThumb(title);
-    if (!image) image = await wikiThumb(`${title} ${place.city || ''}`.trim());
-    if (!image) image = await wikiSearchThumb(`${title} ${place.city || ''}`.trim());
-  } catch (err) {
-    console.warn(`! ${title}: ${err.message}`);
+  for (const place of places) {
+    const title = OVERRIDES[place.name_en] || place.name_en || place.name;
+    let image = null;
+    try {
+      image = await wikiThumb(title);
+      if (!image) image = await wikiThumb(`${title} ${place.city || ''}`.trim());
+      if (!image) image = await wikiSearchThumb(`${title} ${place.city || ''}`.trim());
+    } catch (err) {
+      log(`! ${title}: ${err.message}`);
+    }
+    if (image) {
+      update.run(image, place.id);
+      found += 1;
+      log(`✓ ${title} → ${image}`);
+    } else {
+      missing += 1;
+      log(`✗ ${title} (rasm topilmadi)`);
+    }
+    await sleep(150);
   }
-  if (image) {
-    update.run(image, place.id);
-    found += 1;
-    console.log(`✓ ${title} → ${image}`);
-  } else {
-    missing += 1;
-    console.log(`✗ ${title} (rasm topilmadi)`);
-  }
-  await sleep(150);
+  return { found, missing };
 }
 
-console.log(`\nTayyor: ${found} ta rasm qo'shildi, ${missing} ta topilmadi.`);
+if (process.argv[1] && process.argv[1].endsWith('fetch-images.js')) {
+  const fix = process.argv.includes('--fix');
+  const { found, missing } = await enrichImages({ fix });
+  console.log(`\nTayyor: ${found} ta rasm qo'shildi, ${missing} ta topilmadi.`);
+}

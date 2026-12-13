@@ -1039,4 +1039,13 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`\n🌍 TRAVEL MAP server: http://localhost:${PORT}`);
   console.log(`   Demo login: demo@travel.uz / demo1234\n`);
+
+  // On a fresh deploy (ephemeral disk) place photos are missing: fetch them
+  // in the background when FETCH_IMAGES=1, without blocking requests.
+  if (process.env.FETCH_IMAGES === '1') {
+    import('./fetch-images.js')
+      .then((m) => m.enrichImages({ log: () => {} }))
+      .then((r) => console.log(`🖼  Joy rasmlari: ${r.found} ta yuklandi, ${r.missing} ta topilmadi`))
+      .catch((err) => console.warn('[images]', err.message));
+  }
 });
