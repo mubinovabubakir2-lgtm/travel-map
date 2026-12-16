@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071a35"/>
+      <stop offset=".58" stop-color="#172d4a"/>
+      <stop offset="1" stop-color="#e49a62"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff0bd"/>
+      <stop offset=".45" stop-color="#d9a64e"/>
+      <stop offset="1" stop-color="#fff0c2"/>
+    </linearGradient>
+    <radialGradient id="globe" cx="35%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#dce3e5"/>
+      <stop offset=".42" stop-color="#9baab4"/>
+      <stop offset="1" stop-color="#354b60"/>
+    </radialGradient>
+    <clipPath id="circleClip"><circle cx="600" cy="600" r="548"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Circular badge -->
+  <circle cx="600" cy="600" r="578" fill="#07101e"/>
+  <circle cx="600" cy="600" r="566" fill="none" stroke="url(#gold)" stroke-width="13"/>
+  <circle cx="600" cy="600" r="548" fill="url(#sky)" stroke="#f5d99a" stroke-width="3"/>
+
+  <g clip-path="url(#circleClip)">
+    <!-- subtle stars -->
+    <g fill="#ffe6a7">
+      <path d="M175 335l9 24 24 9-24 9-9 24-9-24-24-9 24-9z"/>
+      <path d="M1020 370l7 19 19 7-19 7-7 19-7-19-19-7 19-7z"/>
+      <circle cx="970" cy="270" r="4"/><circle cx="240" cy="450" r="4"/>
+      <circle cx="890" cy="210" r="3"/><circle cx="330" cy="240" r="3"/>
+    </g>
+
+    <!-- Globe -->
+    <circle cx="600" cy="330" r="225" fill="url(#globe)" opacity=".96" stroke="#e8d6b1" stroke-width="4"/>
+    <g fill="none" stroke="#526779" stroke-width="2.5" opacity=".8">
+      <ellipse cx="600" cy="330" rx="105" ry="225"/>
+      <ellipse cx="600" cy="330" rx="178" ry="225"/>
+      <path d="M380 330h440M405 245h390M405 415h390"/>
+      <path d="M600 105v450"/>
+    </g>
+    <!-- simplified continents -->
+    <g fill="#253b50" opacity=".96">
+      <path d="M470 166l36-20 34 12 18 28-16 20-8 34-34 8-17 29-30-10-22-34 12-34z"/>
+      <path d="M550 255l39-18 28 17 8 35-20 25-6 48-25 42-19-18-8-51-23-35z"/>
+      <path d="M650 165l45-17 44 20 35 33-14 30-38 8-16 28-42-10-25-35z"/>
+      <path d="M704 292l40-13 33 19 10 35-29 27-8 47-31 13-23-31 7-43-21-27z"/>
+      <path d="M435 360l32-12 28 18-7 35-34 16-28-24z"/>
+    </g>
+
+    <!-- Flight path and airplane -->
+    <path d="M170 410C360 270 675 250 920 210" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(925 190) rotate(-12)" fill="#fff0c6" stroke="#9c773e" stroke-width="2">
+      <path d="M-65 2L-5-8 34-62 49-60 34-5 94 7 101 18 31 17 13 61 0 60 3 18-65 15z"/>
+    </g>
+
+    <!-- Main title -->
+    <g text-anchor="middle" filter="url(#shadow)">
+      <text x="600" y="625" fill="#fff0c7" stroke="#7d592c" stroke-width="1.5"
+            font-family="Georgia, 'Times New Roman', serif" font-size="116"
+            font-style="italic" font-weight="bold" letter-spacing="-5">Life’s One</text>
+      <text x="600" y="735" fill="#fff0c7" stroke="#7d592c" stroke-width="1"
+            font-family="Georgia, 'Times New Roman', serif" font-size="83"
+            font-style="italic" letter-spacing="1">True Choice</text>
+    </g>
+    <path d="M250 665Q600 785 950 665" fill="none" stroke="url(#gold)" stroke-width="5"/>
+    <path d="M310 780H890" stroke="url(#gold)" stroke-width="3"/>
+    <path d="M585 780l15-22 15 22-15 23z" fill="url(#gold)"/>
+
+    <text x="600" y="850" text-anchor="middle" fill="#f3c879"
+          font-family="Arial, sans-serif" font-size="30" letter-spacing="11">EXPLORE THE WORLD</text>
+
+    <!-- Sunset glow -->
+    <circle cx="600" cy="1000" r="175" fill="#f0a35f" opacity=".16"/>
+    <path d="M70 970Q250 880 430 955T790 950T1130 920V1160H70Z" fill="#17202b" opacity=".5"/>
+    <path d="M70 1035Q250 955 430 1010T790 1000T1130 980V1160H70Z" fill="#080f19"/>
+
+    <!-- Landmark silhouettes -->
+    <g fill="#080f19" stroke="#080f19" stroke-width="4">
+      <!-- Eiffel tower -->
+      <path d="M210 1090L258 930 306 1090h-20l-28-92-28 92z"/>
+      <path d="M230 1010h56M220 1050h76M245 950h26M258 930v-30"/>
+      <!-- Colosseum -->
+      <path d="M330 1090v-82q70-55 150 0v82z"/>
+      <path d="M350 1020v48m35-54v54m38-54v54m37-48v48" fill="none" stroke="#c18b4b" stroke-width="7"/>
+      <!-- Big Ben -->
+      <path d="M535 1090V955h62v135zM528 955l38-45 38 45zM550 910v-18h32v18z"/>
+      <circle cx="566" cy="980" r="15" fill="#d6ad69"/>
+      <!-- Statue -->
+      <path d="M665 1090l13-110h40l14 110zM680 980l-12-30 16 7 14-23 14 23 17-7-13 30z"/>
+      <path d="M695 930v-50m0 0l-24-18m24 18l25-18" fill="none" stroke="#080f19" stroke-width="9"/>
+      <!-- pagoda -->
+      <path d="M820 1090v-90h80v90zM805 1000l55-38 55 38zM815 965l45-34 45 34zM830 930l30-25 30 25zM860 905v-25" />
+    </g>
+  </g>
+
+  <circle cx="600" cy="600" r="548" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <circle cx="600" cy="600" r="558" fill="none" stroke="#f6e2b6" stroke-width="2" opacity=".8"/>
+</svg>

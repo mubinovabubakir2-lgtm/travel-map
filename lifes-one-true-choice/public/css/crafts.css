@@ -1,0 +1,70 @@
+/* O'zingizni sinang — kasblar bo'limi */
+
+.craft-demo { display: flex; align-items: center; gap: 8px; padding: 10px 13px; border-radius: var(--r-sm); background: var(--surface-2); color: var(--muted); font-size: 12px; }
+.craft-demo svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
+.craft-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 14px; }
+.craft-card {
+  display: flex; flex-direction: column; text-align: left; overflow: hidden; padding: 0; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+  box-shadow: var(--card-shadow); transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out);
+}
+.craft-card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow-hover); }
+.craft-card:focus-visible, .craft-days button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.craft-cover { position: relative; height: 165px; width: 100%; overflow: hidden; display: grid; place-items: center; background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft)); }
+.craft-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+.craft-card:hover .craft-cover img { transform: scale(1.05); }
+.craft-emoji { font-size: 60px; }
+
+.craft-body { display: flex; flex-direction: column; gap: 6px; padding: 14px; flex: 1; }
+.craft-body strong { font-size: 15.5px; }
+.craft-body small { color: var(--muted); font-size: 12px; }
+.craft-about { font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.craft-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+.craft-mine { gap: 8px; }
+.craft-booking { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.craft-booking > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.craft-booking small { color: var(--muted); font-size: 12px; }
+.craft-booking-emoji { font-size: 26px; }
+
+.craft-hero { position: relative; }
+.craft-hero .craft-cover { height: 220px; border-radius: var(--r-md); }
+.craft-hero .icon-btn { position: absolute; top: 12px; right: 12px; background: var(--surface); }
+.craft-credit { margin-top: 6px; font-size: 10.5px; color: var(--muted); }
+.craft-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.craft-h { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+
+.craft-program { list-style: none; padding: 0; margin: 0 0 16px; }
+.craft-program li { display: flex; gap: 12px; padding: 8px 0; font-size: 13px; line-height: 1.45; border-bottom: 1px solid var(--border); }
+.craft-program time { flex: 0 0 44px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; }
+.craft-facts { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; font-size: 12.5px; }
+.craft-facts li { display: flex; gap: 8px; }
+.craft-facts svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--primary); }
+
+.craft-form { display: grid; gap: 12px; align-content: start; }
+.craft-form .craft-h { margin: 0; }
+.craft-form .textarea { min-height: 64px; }
+.craft-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 7px; max-height: 238px; overflow-y: auto; padding: 3px; }
+.craft-days button { display: grid; gap: 2px; justify-items: center; padding: 8px 4px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); color: var(--text); }
+.craft-days strong { font-size: 13px; }
+.craft-days small { font-size: 10.5px; color: var(--muted); }
+.craft-days button:hover:not(:disabled) { border-color: var(--primary); }
+.craft-days button.active { background: var(--primary); border-color: var(--primary); }
+.craft-days button.active, .craft-days button.active small { color: var(--on-primary); }
+.craft-days button:disabled { opacity: .45; cursor: not-allowed; }
+.craft-people { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.craft-people span { flex: 1; }
+.craft-people output { min-width: 20px; text-align: center; font-weight: 700; }
+.craft-people button:disabled, .craft-form [data-submit]:disabled { opacity: .5; cursor: not-allowed; }
+.craft-total { display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; }
+.craft-total strong { font-size: 20px; }
+
+@media (max-width: 720px) {
+  .craft-cols { grid-template-columns: 1fr; }
+  .craft-hero .craft-cover { height: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .craft-card, .craft-cover img { transition: none; }
+}

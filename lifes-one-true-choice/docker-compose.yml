@@ -1,0 +1,17 @@
+services:
+  lifes-one-true-choice:
+    build: .
+    container_name: lifes-one-true-choice
+    restart: unless-stopped
+    ports:
+      - "4173:4173"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    volumes:
+      # SQLite bazasi shu volume'da saqlanadi (restartdan keyin yo'qolmaydi)
+      - travel-data:/app/data
+
+volumes:
+  travel-data:
