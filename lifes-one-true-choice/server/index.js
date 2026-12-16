@@ -6,6 +6,7 @@ import { seedIfNeeded } from './seed.js';
 import { hashPassword, verifyPassword, createSession, destroySession, currentUser, requireUser } from './auth.js';
 import { getGuide, getMedia, synthesize, ttsProvider } from './media.js';
 import { registerCrafts } from './crafts.js';
+import { applyPlaceImages } from './place-images.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -17,6 +18,7 @@ try {
 } catch { /* no .env file */ }
 
 seedIfNeeded();
+applyPlaceImages();
 
 app.use(express.json({ limit: '200kb' }));
 app.use(express.static(path.join(__dirname, '..', 'public'), {
